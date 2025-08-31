@@ -9,7 +9,10 @@ import ThemeSwitcher from "./components/ThemeSwitcher.jsx";
 import LoadingSpinner from "./components/LoadingSpinner.jsx";
 import { useNotifications } from "./hooks/useNotifications.js";
 import { fetchEvents } from "./services/api.js";
+import { getTeamNames } from "./services/sources.js";
 import "./components/LoadingSpinner.css";
+
+const teams = getTeamNames();
 
 export default function App() {
   const [sport, setSport] = useState("football");
@@ -29,9 +32,7 @@ export default function App() {
 
     async function loadEvents() {
       try {
-        console.log("Fetching events for:", { day, sport });
         const data = await fetchEvents({ day, sport });
-        console.log("Received events:", data);
         if (!isCancelled) {
           setEvents(data);
         }
@@ -59,7 +60,6 @@ export default function App() {
   // Les événements sont déjà filtrés par jour côté serveur (progs_YYYYMMDD.json)
   const dayEvents = useMemo(() => {
     if (!events?.length) return [];
-    console.log("Events ready for display:", events.length);
 
     // Simple validation : garder seulement les événements valides
     const validEvents = events.filter((ev) => {
@@ -70,7 +70,6 @@ export default function App() {
       return true;
     });
 
-    console.log("Valid events after filtering:", validEvents.length);
     return validEvents;
   }, [events]);
 
@@ -91,7 +90,6 @@ export default function App() {
       }
     }
 
-    console.log("Counts by day:", map);
     return map;
   }, [events]);
 
