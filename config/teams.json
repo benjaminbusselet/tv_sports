@@ -109,5 +109,9 @@
     "France": ["France"],
     "Spain": ["Espagne"]
   },
+  "WC Qualifiers": {
+    "France": ["France"],
+    "Spain": ["Espagne"]
+  },
   "Rugby": { "Stade Toulousain": ["Toulouse"], "France Rugby": ["France"] }
 }
