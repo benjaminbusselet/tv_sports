@@ -1,6 +1,75 @@
 /* Minimal theme CSS avec structure corrigée */
 
 /* ===============================
+   MEDIA QUERIES - TABLETTE (768px - 1023px)
+   =============================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Ajustement des conteneurs principaux */
+  .header,
+  .events-container,
+  .tabs-container {
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Ajustement des grilles */
+  .events-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* Ajustement des espacements */
+  .header {
+    padding: 0.5rem 0.75rem;
+    margin: 0.5rem auto;
+  }
+
+  .event-card {
+    padding: 0.75rem;
+    margin: 0.25rem;
+  }
+
+  /* Ajustement des cartes d'événements */
+  .event-teams {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .event-team {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .event-time {
+    margin: 0.5rem 0;
+  }
+
+  /* Navigation entre les jours */
+  .days-navigation {
+    gap: 0.5rem;
+  }
+
+  .day-tab {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  /* Tabs de sport */
+  .tabs {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .tab {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+
+/* ===============================
    VARIABLES GLOBALES CENTRALISÉES
    =============================== */
 
@@ -465,7 +534,7 @@ body.dark .tabs .tab {
   grid-column: 1;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono',
     'Courier New', monospace;
-  font-size: var(--text-lg);
+  font-size: var(--text-sm);
   font-weight: var(--font-semibold);
   text-align: left;
 }
@@ -475,7 +544,7 @@ body.dark .tabs .tab {
   padding: 0 0.75rem;
   text-align: left;
   overflow: hidden;
-  font-size: var(--text-2xl);
+  font-size: var(--text-base);
   font-weight: var(--font-medium);
 }
 .card-info .title {
@@ -486,7 +555,7 @@ body.dark .tabs .tab {
 
 .card-broadcaster {
   grid-column: 3;
-  font-size: var(--text-lg);
+  font-size: var(--text-sm);
   font-style: italic;
   opacity: 0.8;
   font-weight: var(--font-normal);
@@ -602,30 +671,11 @@ body.dark [data-ui-surface] {
    =============================== */
 
 @media (min-width: 768px) {
-  .header .days-chips {
+  .header .days-select {
     display: flex;
   }
   .header .days-select {
     display: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .header {
-    padding: 0.5rem 0.75rem;
-    margin: 0.5rem;
-  }
-  .header h1 {
-    font-size: 1rem;
-  }
-  .header .days-chips {
-    display: none;
-  }
-  .header .days-select {
-    display: block;
-  }
-  .header .days-navigation {
-    margin: 0 0.5rem;
   }
 }
 
@@ -645,4 +695,150 @@ body.dark [data-ui-surface] {
     min-width: 36px;
     padding: 0.25rem 0.5rem;
   }
+}
+
+/* ===============================
+   MEDIA QUERIES - MOBILE (< 768px)
+   =============================== */
+
+@media (max-width: 767px) {
+  
+  /* ==================
+     1. HEADER COMPACT
+     ================== */
+  
+  .header {
+    padding: 6px 12px;
+    min-height: 44px;
+    margin: 0.5rem auto;
+  }
+  
+  .header h1,
+  .header .logo {
+    font-size: 1.125rem;
+    max-width: 100px;
+  }
+  
+  /* ===========================
+     2. NAVIGATION JOURS - SCROLL
+     =========================== */
+  
+  .days-navigation {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding: 6px 12px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .days-navigation::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .day-tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  
+  /* =======================
+     3. FILTRES SPORT - SCROLL
+     ======================= */
+  
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding: 6px 12px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+  
+  /* =========================
+     4. CONTENEUR ÉVÉNEMENTS
+     ========================= */
+  
+  .events-container {
+    padding: 0 12px;
+    width: 100%;
+  }
+  
+  .events-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  /* ====================
+     5. CARTES ÉVÉNEMENTS
+     ==================== */
+  
+  .event-card,
+  article.card {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+  }
+  
+  .card-time {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  
+  .card-info {
+    line-height: 1.4;
+  }
+  
+  .card-broadcaster {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  
+  /* ======================
+     6. ESPACEMENTS GLOBAUX
+     ====================== */
+  
+  .container,
+  main {
+    padding: 0 16px;
+  }
+  
+  section {
+    margin: 12px 0;
+  }
+  
+  /* ===================
+     7. TOUCH TARGETS
+     =================== */
+  
+  button,
+  a.button,
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 10px 16px;
+  }
+  
 }
