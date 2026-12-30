@@ -6,7 +6,7 @@ Déployé sur [GitHub Pages](https://benjaminbusselet.github.io/tv_sports/) — 
 
 ## Stack
 
-- **Frontend** : React 19 + Vite 7, Tailwind CSS, Service Worker basique (pas encore de mode hors-ligne, voir Roadmap)
+- **Frontend** : React 19 + Vite 7, Tailwind CSS (pas de mode hors-ligne, voir Roadmap)
 - **Pipeline** : Node.js — sources ICS + EPG → JSON fusionnés
 - **CI/CD** : GitHub Actions (build + deploy quotidien)
 

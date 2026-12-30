@@ -5,7 +5,7 @@ Issu de l'audit du 2026-08-30.
 ## Nettoyage code
 
 - [ ] Envisager de découper `src/App.jsx` (état + logique de tri/filtre concentrés dans un seul composant de 150 lignes) si le composant continue de grossir.
-- [ ] Logique de date Europe/Paris (`fmtParis`/`ymdParis`/`addDaysYMD`) dupliquée 4 fois : bloc identique copié-collé entre `build.js` et `dev-check.js`, et réimplémentation différente (locale `fr-FR` + split) dans `epg.js`/`ics.js`. À extraire dans un module partagé (ex. `scripts/lib/dates.js`).
+- [ ] Logique de date Europe/Paris : `parisYMD`, dans `ics.js`, refait encore ce que fait `ymdParis`, dans `scripts/lib/dates.js`. Les autres fichiers utilisent déjà le module partagé.
 
 ## Améliorations futures
 
