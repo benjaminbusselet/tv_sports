@@ -1,8 +1,8 @@
 // Configuration automatique selon l'environnement
 const BASE_URL =
   import.meta.env.MODE === "development"
-    ? "" // En développement, les fichiers public/ sont à la racine
-    : "/tv_sports"; // En production sur GitHub Pages
+    ? "" // In development, the public/ files are at the root
+    : "/tv_sports"; // In production on GitHub Pages
 
 export async function fetchUserSettings() {
   try {
@@ -11,7 +11,7 @@ export async function fetchUserSettings() {
     return await response.json();
   } catch (error) {
     console.error("Error fetching user settings:", error);
-    // Fallback configuration si le fichier n'est pas accessible
+    // Fallback configuration if the file is not accessible
     return {
       sources: { enabled: [] },
       display: { defaultTab: "all" },
@@ -31,7 +31,7 @@ export async function fetchIcsSources() {
   }
 }
 
-// Détermine les sports disponibles basés sur les sources activées
+// Finds the available sports from the enabled sources
 export async function getAvailableSports(providedUserSettings = null) {
   const userSettings = providedUserSettings || (await fetchUserSettings());
   const allSources = await fetchIcsSources();

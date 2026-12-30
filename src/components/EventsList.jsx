@@ -10,7 +10,7 @@ function groupByCompetition(events) {
     byComp.get(comp).push(ev);
   }
   
-  // Trier les événements dans chaque compétition par heure
+  // Sort the events of each competition by time
   for (const [, list] of byComp) {
     list.sort((a, b) => new Date(a.start) - new Date(b.start));
   }
@@ -29,12 +29,12 @@ export default function EventsList({ events = [], grouped = false }) {
       }
     });
     
-    // Tri alphabétique des compétitions
+    // Sort the competitions alphabetically
     return Array.from(competitions).sort((a, b) => a.localeCompare(b));
   }, [events, grouped]);
 
   if (grouped) {
-    // Affichage groupé par compétition
+    // Display grouped by competition
     const byComp = groupByCompetition(events);
     const elements = [];
     

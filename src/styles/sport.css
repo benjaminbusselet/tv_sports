@@ -1,6 +1,6 @@
 /* ===============================
-   THÈME SPORT — Styles composants
-   Écrase les effets glass pour data-brand="sport"
+   SPORT THEME, component styles
+   Overrides the glass effects for data-brand="sport"
    =============================== */
 
 @layer components {
@@ -15,7 +15,7 @@
     opacity: 1;
   }
 
-  /* --- Barre de tabs --- */
+  /* --- Tab bar --- */
   [data-brand="sport"] .tabs {
     background: transparent;
     border: none;
@@ -29,7 +29,7 @@
     margin-bottom: 0;
   }
 
-  /* --- Chips et Tabs — style flat avec indicateur actif --- */
+  /* --- Chips and Tabs, flat style with an active indicator --- */
   [data-brand="sport"] .chip,
   [data-brand="sport"] .tab {
     background: transparent;
@@ -78,7 +78,7 @@
     opacity: 0.55;
   }
 
-  /* --- Cartes événements — flat avec bordure subtile --- */
+  /* --- Event cards, flat with a subtle border --- */
   [data-brand="sport"] .card {
     background: var(--ui-bg);
     color: var(--ui-text);
@@ -101,7 +101,7 @@
     transform: translateY(-1px);
   }
 
-  /* --- Titre de section --- */
+  /* --- Section title --- */
   [data-brand="sport"] .section-title {
     color: var(--ui-text);
     border-color: var(--ui-border);

@@ -1,5 +1,5 @@
-/* Styles glass déplacés dans src/styles/glass.css */
-/* Badges de statut — spécifiques à ce composant */
+/* Glass styles moved to src/styles/glass.css */
+/* Status badges, specific to this component */
 
 .status-badge {
   display: inline-block;

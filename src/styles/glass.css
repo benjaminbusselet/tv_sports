@@ -1,6 +1,6 @@
 /* ===============================
-   THÈME GLASS — Effets visuels
-   Centralisé ici, layout géré par Tailwind dans les JSX
+   GLASS THEME, visual effects
+   Kept here; the layout is handled by Tailwind in the JSX files
    =============================== */
 
 @layer components {
@@ -18,7 +18,7 @@
     position: relative;
   }
 
-  /* --- Barre de tabs --- */
+  /* --- Tab bar --- */
   .tabs {
     background: var(--header-bg);
     border: 1px solid var(--header-border);
@@ -34,7 +34,7 @@
     display: none;
   }
 
-  /* --- Chips (DayStrip) et Tabs (SportsTabs) — styles partagés --- */
+  /* --- Chips (DayStrip) and Tabs (SportsTabs), shared styles --- */
   .chip,
   .tab {
     position: relative;
@@ -120,7 +120,7 @@
     opacity: 0.7;
   }
 
-  /* --- Cartes événements --- */
+  /* --- Event cards --- */
   .card {
     background: linear-gradient(
       135deg,
@@ -164,7 +164,7 @@
       0 0 48px 20px color-mix(in oklab, var(--ui-bg) 60%, transparent);
   }
 
-  /* --- Titre de section --- */
+  /* --- Section title --- */
   .section-title {
     color: var(--ui-text);
     border-color: var(--ui-border);

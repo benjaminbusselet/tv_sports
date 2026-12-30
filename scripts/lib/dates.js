@@ -1,9 +1,9 @@
 /* eslint-env node */
 
 /**
- * Utilitaires de dates Europe/Paris — format YYYYMMDD.
- * Source unique : anciennement dupliqué dans build.js, dev-check.js,
- * epg.js (ymdParis) et ics.js (parisYMD).
+ * Europe/Paris date helpers, YYYYMMDD format.
+ * Single source: previously duplicated in build.js, dev-check.js,
+ * epg.js (ymdParis) and ics.js (parisYMD).
  */
 
 const fmtParis = new Intl.DateTimeFormat("sv-SE", {
@@ -14,19 +14,19 @@ const fmtParis = new Intl.DateTimeFormat("sv-SE", {
 });
 
 /**
- * Date | string (ISO) | number → "YYYYMMDD" (jour civil Europe/Paris).
+ * Date | string (ISO) | number → "YYYYMMDD" (Europe/Paris calendar day).
  */
 export function ymdParis(input) {
   const d = input instanceof Date ? input : new Date(input);
   return fmtParis.format(d).replaceAll("-", "");
 }
 
-/** "YYYYMMDD" du jour courant, Europe/Paris. */
+/** "YYYYMMDD" of the current day, Europe/Paris. */
 export function todayParisYMD() {
   return ymdParis(new Date());
 }
 
-/** "YYYYMMDD" + n jours → "YYYYMMDD" (Europe/Paris). */
+/** "YYYYMMDD" + n days → "YYYYMMDD" (Europe/Paris). */
 export function addDaysYMD(ymd, n) {
   const y = +ymd.slice(0, 4),
     m = +ymd.slice(4, 6),

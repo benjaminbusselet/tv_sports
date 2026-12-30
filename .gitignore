@@ -15,10 +15,10 @@ dist-ssr
 # Generated data files
 public/data/
 
-# Archive locale (ne pas commiter)
+# Local archive (do not commit)
 archive/
 
-# Instructions personnelles Claude (locales, ne pas commiter)
+# Personal Claude instructions (local, do not commit)
 CLAUDE.md
 
 # Editor directories and files

@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 const PCONF = "public/config";
 const PDATA = "public/data";
 
-// Normalisation des chaînes de caractères
+// String normalization
 const norm = (s) =>
   String(s || "")
     .normalize("NFD")
@@ -21,11 +21,11 @@ const norm = (s) =>
 
 const tms = (s) => new Date(s).getTime();
 
-// Fenêtre temporelle strictement ±1 heure
+// Time window of strictly ±1 hour
 const near = (a, b, ms = 60 * 60 * 1000) =>
   a && b && Math.abs(tms(a) - tms(b)) <= ms;
 
-// Lecture JSON tolérante : retourne null si absent ou erreur
+// Tolerant JSON read: returns null if missing or on error
 const tryRead = async (paths) => {
   for (const p of paths) {
     try {
@@ -35,12 +35,12 @@ const tryRead = async (paths) => {
   return null;
 };
 
-// Fonction principale exportée pour pipeline en mémoire
+// Main function, exported for the in-memory pipeline
 export async function mergeData(ics, epg, teams) {
-  // Lectures effectuées une seule fois, avant la boucle
+  // Read only once, before the loop
   const icsSources = (await tryRead([path.join(PCONF, "icsSources.json")])) ?? [];
 
-  // Construction de l'index alias -> nom officiel, par compétition
+  // Build the alias -> official name index, by competition
   const idx = {};
   for (const [comp, map] of Object.entries(teams || {})) {
     const m = (idx[comp] = {});
@@ -50,7 +50,7 @@ export async function mergeData(ics, epg, teams) {
     }
   }
 
-  // Mapper un programme EPG vers ses équipes normalisées + chaîne
+  // Map an EPG program to its normalized teams + channel
   const mapEpg = (comp, p) => {
     const m = idx[comp] || {};
     const h = m[norm(p.epgHome)],
@@ -64,7 +64,7 @@ export async function mergeData(ics, epg, teams) {
     const H = norm(ev.home),
       A = norm(ev.away);
 
-    // 1. Chercher un match EPG (chaîne confirmée par le guide TV)
+    // 1. Look for an EPG match (channel confirmed by the TV guide)
     const cand = (epg || [])
       .map((p) => mapEpg(comp, p))
       .filter(Boolean)
@@ -82,7 +82,7 @@ export async function mergeData(ics, epg, teams) {
 
     let chan = cand[0]?.ch || "";
 
-    // 2. Fallback : defaultBroadcasters définis dans icsSources.json
+    // 2. Fallback: defaultBroadcasters defined in icsSources.json
     if (!chan) {
       const src = icsSources.find((source) => {
         if (source.type === "team") {
@@ -99,7 +99,7 @@ export async function mergeData(ics, epg, teams) {
       }
     }
 
-    // Résolution des noms officiels (teams.json)
+    // Resolve the official names (teams.json)
     const m = idx[comp] || {};
     const homeRaw = m[norm(ev.home)] || ev.home;
     const awayRaw = m[norm(ev.away)] || ev.away;
@@ -129,7 +129,7 @@ export async function mergeData(ics, epg, teams) {
   return out;
 }
 
-// Mode CLI pour debug ou utilisation individuelle
+// CLI mode for debugging or use on its own
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   (async () => {
     const ymd = process.argv[2];

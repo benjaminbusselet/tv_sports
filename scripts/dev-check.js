@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * Script de vérification pré-développement
- * Vérifie que les fichiers JSON nécessaires existent et les génère si besoin
- * Utilise la même logique de dates que build.js (Europe/Paris)
+ * Checks to run before development
+ * Checks that the required JSON files exist and generates them if needed
+ * Uses the same date logic as build.js (Europe/Paris)
  */
 
 import fs from "node:fs/promises";
@@ -13,31 +13,31 @@ import { todayParisYMD, addDaysYMD } from "./lib/dates.js";
 
 const dataDir = path.join("public", "data");
 
-// Vérifier les fichiers JSON nécessaires
+// Check the required JSON files
 async function checkDataFiles() {
-  console.log(" Vérification des fichiers de données...");
+  console.log(" Checking the data files...");
 
   try {
-    // Créer le dossier data s'il n'existe pas
+    // Create the data folder if it does not exist
     await fs.mkdir(dataDir, { recursive: true });
 
-    // Lister les fichiers JSON existants
+    // List the existing JSON files
     const files = await fs.readdir(dataDir);
     const jsonFiles = files
       .filter((f) => f.startsWith("progs_") && f.endsWith(".json"))
       .map((f) => f.replace("progs_", "").replace(".json", ""))
       .sort();
 
-    console.log(` Fichiers JSON trouvés: ${jsonFiles.length}`);
+    console.log(` JSON files found: ${jsonFiles.length}`);
 
-    // Utiliser la même logique que build.js : aujourd'hui + 7 jours
+    // Same logic as build.js: today + 7 days
     const start = todayParisYMD();
-    console.log(` Date de départ (Europe/Paris): ${start}`);
+    console.log(` Start date (Europe/Paris): ${start}`);
     
     const neededDays = [];
     let currentYmd = start;
     
-    // Générer 8 jours (aujourd'hui + 7 jours suivants)
+    // Generate 8 days (today + the next 7 days)
     for (let i = 0; i < 8; i++) {
       if (!jsonFiles.includes(currentYmd)) {
         neededDays.push(currentYmd);
@@ -46,10 +46,10 @@ async function checkDataFiles() {
     }
 
     if (neededDays.length > 0) {
-      console.log(` Fichiers manquants: ${neededDays.join(", ")}`);
-      console.log(" Génération des données manquantes...");
+      console.log(` Missing files: ${neededDays.join(", ")}`);
+      console.log(" Generating the missing data...");
 
-      // Exécuter le pipeline de build pour les jours manquants
+      // Run the build pipeline for the missing days
       await new Promise((resolve, reject) => {
         const buildProcess = spawn(
           "node",
@@ -62,26 +62,26 @@ async function checkDataFiles() {
 
         buildProcess.on("close", (code) => {
           if (code === 0) {
-            console.log(" Données générées avec succès!");
+            console.log(" Data generated!");
             resolve();
           } else {
-            console.error(" Erreur lors de la génération des données");
+            console.error(" Data generation failed");
             reject(new Error(`Build failed with code ${code}`));
           }
         });
       });
     } else {
-      console.log(" Tous les fichiers de données sont présents");
+      console.log(" All data files are there");
     }
   } catch (error) {
-    console.error(" Erreur lors de la vérification:", error.message);
+    console.error(" Check failed:", error.message);
     process.exit(1);
   }
 }
 
-// Vérifier les fichiers de configuration
+// Check the configuration files
 async function checkConfigFiles() {
-  console.log(" Vérification des fichiers de configuration...");
+  console.log(" Checking the configuration files...");
 
   const configFiles = [
     "public/config/userSettings.json",
@@ -91,23 +91,23 @@ async function checkConfigFiles() {
   for (const file of configFiles) {
     try {
       await fs.access(file);
-      console.log(` ${file} présent`);
+      console.log(` ${file} found`);
     } catch {
-      console.log(` ${file} manquant`);
-      // Les fichiers de config devraient être copiés par le build
+      console.log(` ${file} missing`);
+      // The config files should be copied by the build
     }
   }
 }
 
-// Exécution principale
+// Main run
 async function main() {
-  console.log(" === Vérification pré-développement ===\n");
+  console.log(" === Pre-development check ===\n");
 
   await checkConfigFiles();
   console.log();
   await checkDataFiles();
 
-  console.log("\n Vérifications terminées - Prêt pour le développement!");
+  console.log("\n Checks done - Ready for development!");
 }
 
 main().catch(console.error);

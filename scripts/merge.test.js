@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { mergeData } from "./merge.js";
 
 describe("mergeData", () => {
-  it("résout le diffuseur via le cross-check EPG quand les équipes et l'horaire correspondent", async () => {
+  it("finds the broadcaster through the EPG cross-check when teams and time match", async () => {
     const ics = [
       {
         uid: "1",
@@ -39,10 +39,10 @@ describe("mergeData", () => {
     expect(result[0].awayId).toBe("Olympique de Marseille");
   });
 
-  it("résout un alias vers son nom canonique (régression bug Espagne)", async () => {
-    // Avant fix : la clé teams.json était "Spain" avec alias "Espagne", ce
-    // qui cassait le matching des favoris côté frontend. Ici on vérifie que
-    // la résolution alias -> nom canonique fonctionne dans les deux sens.
+  it("resolves an alias to its canonical name (Spain bug regression)", async () => {
+    // Before the fix: the teams.json key was "Spain" with the alias "Espagne",
+    // which broke the matching of favorites in the frontend. This checks that
+    // resolving alias -> canonical name works both ways.
     const ics = [
       {
         uid: "2",
@@ -68,7 +68,7 @@ describe("mergeData", () => {
     expect(result[0].awayId).toBe("France");
   });
 
-  it("résout le même nom d'équipe différemment selon la compétition (Toulouse foot vs rugby)", async () => {
+  it("resolves the same team name differently by competition (Toulouse football vs rugby)", async () => {
     const ics = [
       {
         uid: "3a",

@@ -1,5 +1,5 @@
 :root {
-  /* === COULEURS GLASS === */
+  /* === GLASS COLORS === */
   --bg-light: #e6f2ff;
   --bg-dark: #1e3a8a;
   --ui-bg-light: #95d9b8;
@@ -9,7 +9,7 @@
   --ui-text-dark: #bbffcc;
   --ui-border-dark: #2360c0;
 
-  /* === COULEURS SPORT === */
+  /* === SPORT COLORS === */
   --sport-bg-light: #f8fafc;
   --sport-ui-bg-light: #ffffff;
   --sport-ui-text-light: #0f1923;
@@ -20,18 +20,18 @@
   --sport-ui-border-dark: rgba(255, 255, 255, 0.1);
   --sport-accent: #46d369;
 
-  /* === OMBRES === */
+  /* === SHADOWS === */
   --shadow-soft: 0 4px 24px -8px rgba(30, 58, 138, 0.1);
   --ui-shadow: 0 4px 24px -8px rgba(30, 58, 138, 0.08);
   --ui-shadow-strong: 0 8px 32px -8px rgba(30, 58, 138, 0.16);
   --header-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
   --header-shadow-dark: 0 8px 24px rgba(0, 0, 0, 0.18);
 
-  /* === FILTRES === */
+  /* === FILTERS === */
   --backdrop-blur: blur(12px);
   --ui-backdrop: blur(8px);
 
-  /* === TYPOGRAPHIE === */
+  /* === TYPOGRAPHY === */
   --font-system: system-ui, -apple-system, 'Inter', 'Roboto', 'Segoe UI', sans-serif;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -45,12 +45,12 @@
   --font-semibold: 600;
   --font-bold: 700;
 
-  /* === ESPACEMENTS & DIMENSIONS === */
+  /* === SPACING & SIZES === */
   --radius-corner: 16px;
   --ui-radius: 16px;
   --ui-opacity: 0.95;
 
-  /* === VARIABLES ACTIVES — défaut : Glass Light === */
+  /* === ACTIVE VARIABLES, default: Glass Light === */
   --bg-color: var(--bg-light);
   --text-from-bg: var(--bg-dark);
   --ui-bg: var(--ui-bg-light);
@@ -62,7 +62,7 @@
 }
 
 /* ================================
-   THÈME SPORT LIGHT
+   SPORT LIGHT THEME
    ================================ */
 [data-brand="sport"] {
   --bg-color: var(--sport-bg-light);
@@ -77,7 +77,7 @@
 }
 
 /* ================================
-   THÈME SPORT DARK
+   SPORT DARK THEME
    ================================ */
 [data-brand="sport"][data-mode="dark"] {
   --bg-color: var(--sport-bg-dark);

@@ -6,12 +6,12 @@ export default function SportsTabs({ activeSport, setSport, userSettings }) {
 
   useEffect(() => {
     async function loadAvailableSports() {
-      // Si les paramètres utilisateur sont fournis directement, les utiliser
+      // If the user settings are given directly, use them
       if (userSettings) {
         const sports = await getAvailableSports(userSettings)
         setAvailableSports(sports)
       } else {
-        // Sinon charger depuis le service
+        // Otherwise load them from the service
         const sports = await getAvailableSports()
         setAvailableSports(sports)
       }
@@ -19,7 +19,7 @@ export default function SportsTabs({ activeSport, setSport, userSettings }) {
     loadAvailableSports()
   }, [userSettings])
 
-  // Labels pour les sports
+  // Labels for the sports
   const sportLabels = {
     f1: 'F1',
     football: 'Football',
@@ -28,12 +28,12 @@ export default function SportsTabs({ activeSport, setSport, userSettings }) {
     tennis: 'Tennis',
   }
 
-  // Construction dynamique des onglets
+  // Build the tabs dynamically
   const tabs = [
     { id: 'all', label: 'Tous' },
     { id: 'teams', label: 'Équipes' },
     ...availableSports
-      .filter((sport) => sport !== 'all') // Éviter la duplication de "all"
+      .filter((sport) => sport !== 'all') // Avoid duplicating "all"
       .map((sport) => ({
         id: sport,
         label:
