@@ -1,6 +1,6 @@
 import { fetchUserSettings } from "./userConfig.js";
 
-// Configuration automatique selon l'environnement
+// Automatic configuration by environment
 const BASE_URL =
   import.meta.env.MODE === "development"
     ? "" // In development, the public/ files are at the root

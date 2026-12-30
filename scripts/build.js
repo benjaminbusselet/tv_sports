@@ -23,7 +23,7 @@ async function cleanupOldFiles() {
     const progFiles = files
       .filter((f) => f.startsWith("progs_") && f.endsWith(".json"))
       .map((f) => f.replace("progs_", "").replace(".json", ""))
-      .sort(); // Tri chronologique YYYYMMDD
+      .sort(); // Sort by date YYYYMMDD
 
     // Keep only the last 7 days, but never delete the file of the day
     const today = ymdParis(new Date());
@@ -83,7 +83,7 @@ for (let i = 0; i < days.length; i++) {
   console.log(`📅 Processing day ${i + 1}/${days.length}: ${ymd}`);
 
   try {
-    // 1. ICS Fetch - toujours
+    // 1. ICS Fetch - always
     console.log(" 📊 Fetching ICS data...");
     const icsData = await fetchIcs(ymd);
     console.log(` ✅ ICS fetched (${icsData.length} events)`);
@@ -101,7 +101,7 @@ for (let i = 0; i < days.length; i++) {
       console.log(" ⏭️ EPG skipped (outside J-2→J+2 window)");
     }
 
-    // 3. Chargement teams.json
+    // 3. Load teams.json
     const teamsPath = path.join("public", "config", "teams.json");
     const teamsData = JSON.parse(await fs.readFile(teamsPath, "utf-8"));
 

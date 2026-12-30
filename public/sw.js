@@ -1,4 +1,4 @@
-// TV Sports - Service Worker basique
+// TV Sports - basic service worker
 // Minimal version to avoid console errors
 
 const CACHE_NAME = "tv-sports-v1";
