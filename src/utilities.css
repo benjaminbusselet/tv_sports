@@ -1,6 +1,6 @@
 /* ===============================
-   ÉLÉMENTS DE BASE
-   Placés dans @layer base pour que Tailwind puisse les écraser
+   BASE ELEMENTS
+   Placed in @layer base so that Tailwind can override them
    =============================== */
 
 @layer base {

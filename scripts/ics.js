@@ -4,10 +4,10 @@
 
 /**
  * ICS Fetcher - Fixtures only (YYYYMMDD)
- * - Lit config/icsSources.json (https)
- * - Parse VEVENT
- * - Filtre au jour Europe/Paris (YYYYMMDD), déduplique, trie
- * - Compatible pipeline en mémoire + CLI debug
+ * - Reads config/icsSources.json (https)
+ * - Parses VEVENT
+ * - Filters on the Europe/Paris day (YYYYMMDD), removes duplicates, sorts
+ * - Works in the in-memory pipeline + CLI debug
  */
 
 import fs from "node:fs/promises";
@@ -40,7 +40,7 @@ function parseICS(content) {
   let ev = null;
 
   for (const line of lines) {
-    // Gérer le cas où une ligne est coupée (commence par un espace)
+    // Handle a folded line (starts with a space)
     const currentLine = line.startsWith(' ') && ev && ev._lastKey ? 
       ev[ev._lastKey] += line.substring(1) : line;
     
@@ -64,10 +64,10 @@ function parseICS(content) {
     const key = currentLine.slice(0, i);
     const val = currentLine.slice(i + 1).trim();
     
-    // Stocker la clé pour le traitement des lignes suivantes
+    // Store the key to handle the next lines
     ev._lastKey = key.toLowerCase();
 
-    // Ajouter la valeur à la propriété correspondante
+    // Add the value to the matching property
     if (key === "SUMMARY") ev.title = val;
     else if (key === "DESCRIPTION") ev.description = val;
     else if (key === "URL") ev.url = val;
@@ -99,15 +99,15 @@ function toISO(dt) {
 }
 
 export function extractTeams(title = "") {
-  // Si c'est un événement de Formule 1 (contient 'Grand Prix' ou '🏎️')
+  // If it is a Formula 1 event (contains 'Grand Prix' or '🏎️')
   if (title.includes('Grand Prix') || title.includes('🏎️')) {
-    // Extraire le nom du Grand Prix
+    // Extract the name of the Grand Prix
     const gpMatch = title.match(/🏎️\s*([^(]+)/) || title.match(/Grand Prix (?:d[eu]\s+)?([^(]+)/i);
     const gpName = gpMatch ? gpMatch[1].trim() : 'Course de Formule 1';
     return { home: gpName, away: 'Formule 1' };
   }
 
-  // Pour les autres sports (football, rugby, etc.)
+  // For other sports (football, rugby, etc.)
   const clean = title
     .replace(/\s*\([^)]*\)\s*$/, "")
     .replace(/^[⚽🏉]\s*/u, "")
@@ -116,7 +116,7 @@ export function extractTeams(title = "") {
   const parts = clean.split(/\s+(?:\/|v|vs|versus|–|—|-)\s+/i);
 
   if (parts.length >= 2) {
-    // Nettoyer les noms d'équipes en retirant les [WC Qualifiers], etc.
+    // Clean team names by removing [WC Qualifiers], etc.
     const cleanHome = parts[0]
       .trim()
       .replace(/\s*\[.*\]$/, "")
@@ -184,21 +184,21 @@ function dedupeAndSort(items) {
 function norm(ev, source) {
   const originalTitle = ev.title || "";
 
-  // Extraire la compétition depuis le titre original (partie entre crochets)
+  // Extract the competition from the original title (part between brackets)
   const competitionMatch = originalTitle.match(/\[([^\]]+)\]$/);
   const extractedCompetition = competitionMatch ? competitionMatch[1] : "";
 
-  // Nettoyer le titre en retirant les informations entre crochets
+  // Clean the title by removing the text between brackets
   const cleanTitle = originalTitle.replace(/\s*\[.*\]$/, "").trim();
 
   const { home, away } = extractTeams(originalTitle);
   let title = cleanTitle;
 
-  // Nettoyer les titres tv-sports.fr
+  // Clean tv-sports.fr titles
   if (source.url.includes("tv-sports.fr")) {
     title = title
       .replace(/🏉\s*/, "")           // supprimer emoji rugby
-      .replace(/\s*\([^)]+\)$/, "")   // supprimer diffuseur entre parenthèses
+      .replace(/\s*\([^)]+\)$/, "")   // remove the broadcaster between parentheses
       .trim();
   }
 
@@ -215,12 +215,12 @@ function norm(ev, source) {
   };
 }
 
-// ✅ FONCTION EXPORTÉE - Compatible Pipeline en Mémoire
+// ✅ EXPORTED FUNCTION - for the in-memory pipeline
 export async function fetchIcs(ymd) {
   if (!/^\d{8}$/.test(ymd || ""))
     throw new Error("fetchIcs(ymd): expected YYYYMMDD");
 
-  console.log(`📅 ICS ${ymd} — démarrage`);
+  console.log(`📅 ICS ${ymd} — starting`);
 
   const cfgPath = path.join(__dirname, "../public/config/icsSources.json");
   const userSettingsPath = path.join(__dirname, "../public/config/userSettings.json");
@@ -231,7 +231,7 @@ export async function fetchIcs(ymd) {
   const sources = allSources.filter(
     (s) => userSettings.sources.enabled.includes(s.id) && s.url
   );
-  console.log(`📡 ${sources.length} sources : ${sources.map((s) => s.name).join(", ")}`);
+  console.log(`📡 ${sources.length} sources: ${sources.map((s) => s.name).join(", ")}`);
 
   const results = await Promise.allSettled(
     sources.map(async (s) => {
@@ -239,7 +239,7 @@ export async function fetchIcs(ymd) {
         const icsContent = await httpGet(s.url);
         return parseICS(icsContent).map((ev) => norm(ev, s));
       } catch (e) {
-        console.error(`❌ Erreur avec ${s.name}:`, e.message);
+        console.error(`❌ Error with ${s.name}:`, e.message);
         return [];
       }
     })
@@ -248,11 +248,11 @@ export async function fetchIcs(ymd) {
   const all = results.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
   const filtered = all.filter((ev) => parisYMD(ev.start) === ymd);
 
-  console.log(`✅ ICS ${ymd} — ${filtered.length} événements`);
+  console.log(`✅ ICS ${ymd} — ${filtered.length} events`);
   return dedupeAndSort(filtered);
 }
 
-// ✅ PARTIE CLI - Interface Debug Simplifiée
+// ✅ CLI PART - simple debug interface
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   (async () => {
     const ymd = process.argv[2];
@@ -265,9 +265,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const data = await fetchIcs(ymd);
     console.log(`✅ ICS completed (${data.length} events)`);
 
-    // Affichage détaillé pour debug
+    // Detailed output for debugging
     if (data.length > 0) {
-      console.log("\n📋 Tous les matchs ICS :");
+      console.log("\n📋 All ICS fixtures:");
       data.forEach((ev, i) => {
         console.log(` ${i + 1}. ${ev.title} (${ev.competition})`);
       });

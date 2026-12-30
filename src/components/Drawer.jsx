@@ -3,14 +3,14 @@ import ThemeSwitch from './ThemeSwitch.jsx';
 import LightSwitch from './LightSwitch.jsx';
 
 export default function Drawer({ open, onClose }) {
-  // Fermer avec Escape
+  // Close with Escape
   useEffect(() => {
     const handleKey = (e) => { if (e.key === 'Escape') onClose(); };
     if (open) document.addEventListener('keydown', handleKey);
     return () => document.removeEventListener('keydown', handleKey);
   }, [open, onClose]);
 
-  // Bloquer le scroll du body quand le drawer est ouvert
+  // Block the scrolling of the body while the drawer is open
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -41,7 +41,7 @@ export default function Drawer({ open, onClose }) {
           WebkitBackdropFilter: 'blur(20px)',
         }}
       >
-        {/* En-tête du drawer */}
+        {/* Drawer header */}
         <div className="flex items-center justify-between px-5 py-4 border-b"
           style={{ borderColor: 'var(--header-border)' }}>
           <span className="font-semibold text-base" style={{ color: 'var(--ui-text)' }}>

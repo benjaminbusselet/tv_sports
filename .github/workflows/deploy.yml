@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Tous les jours à 1h UTC (après mise à jour EPG minuit)
+    # Every day at 1:00 UTC (after the midnight EPG update)
     - cron: "0 1 * * *"
-  workflow_dispatch: # Permet déclenchement manuel
+  workflow_dispatch: # Allows manual runs
 
 permissions:
   contents: read
@@ -44,9 +44,9 @@ jobs:
           ls -la public/data/ || echo "No data directory yet"
 
       - name: Cache EPG XML
-        # Persiste le XML EPG brut entre les runs : si Open-EPG refuse le
-        # téléchargement (quota atteint), le pipeline retombe sur ce cache
-        # au lieu de n'avoir aucune donnée EPG (voir scripts/epg.js).
+        # Keeps the raw EPG XML between runs: if Open-EPG refuses the
+        # download (quota reached), the pipeline falls back on this cache
+        # instead of having no EPG data at all (see scripts/epg.js).
         uses: actions/cache@v6
         with:
           path: public/data/epg-raw_france1.xml
@@ -56,31 +56,31 @@ jobs:
 
       - name: Build data pipeline
         run: |
-          echo "🚀 Génération des données pour les 7 prochains jours"
+          echo "🚀 Generating data for the next 7 days"
           CURRENT_DATE=$(date +"%Y%m%d")
           END_DATE=$(date -d "+7 days" +"%Y%m%d")
           node scripts/build.js $CURRENT_DATE $END_DATE || {
-            echo "❌ Erreur lors de l'exécution de build.js";
+            echo "❌ build.js failed";
             exit 1;
           }
 
       - name: Verify generated data
         run: |
-          echo "📊 Vérification des données générées:"
+          echo "📊 Checking the generated data:"
           ls -la public/data/
-          echo "📋 Fichiers JSON générés:"
-          ls -la public/data/progs_*.json || echo "Aucun fichier progs_*.json trouvé"
-          echo "📈 Taille des fichiers:"
-          du -h public/data/* 2>/dev/null || echo "Aucune donnée"
+          echo "📋 Generated JSON files:"
+          ls -la public/data/progs_*.json || echo "No progs_*.json file found"
+          echo "📈 File sizes:"
+          du -h public/data/* 2>/dev/null || echo "No data"
 
       - name: Build frontend
         run: |
-          echo "🏗️ Build du frontend React"
+          echo "🏗️ Building the React frontend"
           npm run build
 
       - name: Debug public/data before copy
         run: |
-          echo "Contenu de public/data avant copie :"
+          echo "Content of public/data before the copy:"
           ls -l public/data || true
 
       - name: Copy generated data to dist
@@ -90,7 +90,7 @@ jobs:
 
       - name: Debug dist/data after copy
         run: |
-          echo "Contenu de dist/data après copie :"
+          echo "Content of dist/data after the copy:"
           ls -l dist/data || true
 
       - name: Setup Pages

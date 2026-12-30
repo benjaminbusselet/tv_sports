@@ -1,4 +1,4 @@
-/* Thème Glass Dark — activé via data-mode="dark" sur <html> */
+/* Glass Dark theme, enabled with data-mode="dark" on <html> */
 
 [data-mode="dark"] {
   --bg-color: var(--bg-dark);

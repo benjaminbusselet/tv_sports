@@ -19,11 +19,11 @@ export default function App() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [sortType, setSortType] = useState("league"); // "league" ou "time"
+  const [sortType, setSortType] = useState("league"); // "league" or "time"
   const [countsByDay, setCountsByDay] = useState({});
   const [drawerOpen, setDrawerOpen] = useState(false);
 
-  // Charger les compteurs pour les 7 jours du DayStrip (une seule fois au montage)
+  // Load the counters for the 7 days of the DayStrip (only once, on mount)
   useEffect(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -35,12 +35,12 @@ export default function App() {
     fetchDayCounts(days).then(setCountsByDay);
   }, []);
 
-  // Charger les préférences utilisateur
+  // Load the user preferences
   useEffect(() => {
     async function loadUserSettings() {
       const settings = await fetchUserSettings();
       setUserSettings(settings);
-      // Utiliser l'onglet par défaut configuré
+      // Use the configured default tab
       setSport(settings.display?.defaultTab || "all");
     }
     loadUserSettings();
@@ -80,7 +80,7 @@ export default function App() {
   const dayEvents = useMemo(() => {
     if (!events?.length) return [];
 
-    // Simple validation : garder seulement les événements valides
+    // Simple validation: keep only valid events
     const validEvents = events.filter((ev) => {
       if (!ev || !ev.start) {
         console.warn("Invalid event (missing start):", ev);
@@ -89,7 +89,7 @@ export default function App() {
       return true;
     });
 
-    // Si sport="all" ou (football + time), trier par horaire
+    // If sport="all" or (football + time), sort by time
     if (sport === "all" || (sport === "football" && sortType === "time")) {
       return validEvents.sort((a, b) => new Date(a.start) - new Date(b.start));
     }
@@ -98,7 +98,7 @@ export default function App() {
   }, [events, sport, sortType]);
 
   const showGrouped = sport === "football" && sortType === "league";
-  const showSortToggle = sport === "football"; // Masquer le toggle pour "all"
+  const showSortToggle = sport === "football"; // Hide the toggle for "all"
 
   return (
     <>

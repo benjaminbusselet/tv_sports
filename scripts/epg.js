@@ -4,9 +4,9 @@
 
 /**
  * EPG Fetcher - Open-EPG (YYYYMMDD)
- * - Télécharge et parse le XML EPG depuis Open-EPG
- * - Filtre au jour demandé, trie, déduplique
- * - Compatible pipeline en mémoire + CLI debug
+ * - Downloads and parses the EPG XML from Open-EPG
+ * - Filters on the requested day, sorts, removes duplicates
+ * - Works in the in-memory pipeline + CLI debug
  */
 
 import fs from "node:fs/promises";
@@ -69,15 +69,15 @@ const buildWhitelist = (json) => {
   );
 };
 
-// Détecte une page de blocage (quota réel) plutôt qu'un vrai flux XML.
-// Ancien heuristique `!/]/i.test(txt)` était toujours vrai : le XML EPG ne
-// contient jamais de "]" (pas de CDATA/DOCTYPE), donc chaque téléchargement
-// réussi était pris à tort pour un blocage. On vérifie la forme du XML.
+// Detects a blocking page (real quota) rather than a true XML feed.
+// The old heuristic `!/]/i.test(txt)` was always true: the EPG XML
+// never contains "]" (no CDATA/DOCTYPE), so each successful download
+// was wrongly taken for a block. The shape of the XML is checked instead.
 export const looksLikeLimitPage = (txt) =>
   /You reached the download limit/i.test(txt) ||
   !txt.trim().startsWith("<?xml");
 
-// Utilitaire : télécharge le XML, utilise le cache pour limiter les appels
+// Helper: downloads the XML, uses the cache to limit calls
 async function fetchRawXmlOnce() {
   const res = await fetch(OPEN_EPG_URL, {
     headers: { "User-Agent": "tv-sports/epg" },
@@ -91,7 +91,7 @@ async function fetchRawXmlOnce() {
   return text;
 }
 
-// Utilitaire : lit le cache si récent
+// Helper: reads the cache if recent
 async function readFreshCache() {
   try {
     const st = await fs.stat(CACHE_PATH);
@@ -101,14 +101,14 @@ async function readFreshCache() {
   return null;
 }
 
-// Récupère et parse le flux EPG complet, toutes dates confondues (pas de
-// filtre par jour ici). Permet à l'appelant de ne télécharger le XML qu'une
-// seule fois par run même si plusieurs jours consécutifs ont besoin de l'EPG,
-// au lieu de retélécharger le même fichier une fois par jour.
+// Fetches and parses the full EPG feed, all dates together (no
+// filter by day here). Lets the caller download the XML only
+// once per run even if several days in a row need the EPG,
+// instead of downloading the same file once per day.
 export async function fetchEpgAll() {
   await fs.mkdir(path.dirname(CACHE_PATH), { recursive: true });
 
-  // Récupération du XML EPG (cache ou téléchargement)
+  // Get the EPG XML (cache or download)
   let xml = await readFreshCache();
   if (!xml) {
     const fetched = await fetchRawXmlOnce();
@@ -161,7 +161,7 @@ export async function fetchEpgAll() {
     if (id) id2name.set(id, name);
   }
 
-  // Filtre : équipes, chaînes whitelist, déduplication (pas de filtre jour)
+  // Filter: teams, channel whitelist, duplicates (no filter by day)
   const out = [],
     seen = new Set();
   for (const p of arr) {
@@ -173,25 +173,25 @@ export async function fetchEpgAll() {
 
     if (!wl.has(channel.toLowerCase())) continue;
 
-    // Avant de filtrer par séparateur d'équipes
+    // Before filtering by team separator
     const isF1 = (title.toLowerCase().includes("formule 1") ||
                    title.toLowerCase().includes("f1")) &&
                   !title.toLowerCase().includes("moto");
 
-    // Si c'est un événement F1, on le traite différemment
+    // An F1 event is handled differently
     if (isF1) {
       out.push({
         channel,
         start,
         end,
         title,
-        epgHome: "",  // Pas d'équipe "domicile" pour la F1
-        epgAway: "",  // Pas d'équipe "extérieur" pour la F1
+        epgHome: "",  // No "home" team for F1
+        epgAway: "",  // No "away" team for F1
       });
-      continue;  // Passer à l'événement suivant
+      continue;  // Go to the next event
     }
 
-    // Sinon, traitement normal pour les sports d'équipe
+    // Otherwise, normal handling for team sports
     const parts = title.split(SEP).map((s) => s?.trim());
     if (parts.length < 2 || !parts[0] || !parts[1]) continue;
 
@@ -212,14 +212,14 @@ export async function fetchEpgAll() {
   return out.sort((a, b) => a.start.localeCompare(b.start));
 }
 
-// Filtre un jeu de programmes déjà récupéré (fetchEpgAll) pour un jour donné.
+// Filters an already fetched set of programs (fetchEpgAll) for a given day.
 export function filterEpgByDay(programmes, ymd) {
   return programmes.filter((p) => ymdParis(p.start) === ymd);
 }
 
-// Conserve l'API historique (un jour = un fetch + un filtre) pour le mode CLI.
-// Le pipeline (build.js) doit préférer fetchEpgAll() + filterEpgByDay() pour
-// éviter de retélécharger le même XML une fois par jour.
+// Keeps the original API (one day = one fetch + one filter) for CLI mode.
+// The pipeline (build.js) should prefer fetchEpgAll() + filterEpgByDay() to
+// avoid downloading the same XML once per day.
 export async function fetchEpg(ymd) {
   if (!/^\d{8}$/.test(ymd || ""))
     throw new Error("fetchEpg(ymd): expected YYYYMMDD");
@@ -228,7 +228,7 @@ export async function fetchEpg(ymd) {
   return filterEpgByDay(all, ymd);
 }
 
-// CLI debug : pour tester et afficher les données EPG
+// CLI debug: to test and show the EPG data
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   (async () => {
     const ymd = process.argv[2];
@@ -241,7 +241,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const data = await fetchEpg(ymd);
     console.log(`✅ EPG completed (${data.length} programs)`);
 
-    // Affichage pour debug rapide
+    // Output for quick debugging
     if (data.length > 0) {
       console.log("\n📋 Sample programs:");
       data.slice(0, 50).forEach((p, i) => {

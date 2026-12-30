@@ -16,7 +16,7 @@ const endArg = dateArgs[1] || null;
 const outDir = path.join("public", "data");
 await fs.mkdir(outDir, { recursive: true });
 
-// Fonction de nettoyage des anciens fichiers (système glissant 7 jours)
+// Cleans up old files (rolling 7 days)
 async function cleanupOldFiles() {
   try {
     const files = await fs.readdir(outDir);
@@ -25,7 +25,7 @@ async function cleanupOldFiles() {
       .map((f) => f.replace("progs_", "").replace(".json", ""))
       .sort(); // Tri chronologique YYYYMMDD
 
-    // Garder seulement les 7 derniers jours, mais ne jamais supprimer le fichier du jour
+    // Keep only the last 7 days, but never delete the file of the day
     const today = ymdParis(new Date());
     if (progFiles.length > 7) {
       const filesToDelete = progFiles
@@ -44,13 +44,13 @@ async function cleanupOldFiles() {
   }
 }
 
-// Utiliser les arguments CLI si fournis, sinon today → today+7
+// Use the CLI arguments if given, otherwise today → today+7
 const start = startArg || todayParisYMD();
 const end = endArg || addDaysYMD(start, 7);
 
-console.log(`🕒 Date de départ (Europe/Paris): ${start}`);
+console.log(`🕒 Start date (Europe/Paris): ${start}`);
 
-// Générer la liste des jours entre start et end (inclus)
+// List the days between start and end (inclusive)
 const days = [];
 let currentYmd = start;
 while (currentYmd <= end) {
@@ -62,9 +62,9 @@ let totalPROGS = 0;
 let successfulDays = 0;
 let failedDays = [];
 
-// Cache en mémoire du flux EPG complet : téléchargé une seule fois par run
-// (le fichier est identique pour tous les jours J..J+2), rempli au premier
-// jour qui en a besoin.
+// In-memory cache of the full EPG feed: downloaded once per run
+// (the file is the same for all days D..D+2), filled by the first
+// day that needs it.
 let epgAllCache = null;
 
 console.log(
@@ -88,7 +88,7 @@ for (let i = 0; i < days.length; i++) {
     const icsData = await fetchIcs(ymd);
     console.log(` ✅ ICS fetched (${icsData.length} events)`);
 
-    // 2. EPG Fetch - uniquement pour J..J+2
+    // 2. EPG Fetch - only for D..D+2
     let epgData = [];
     if (i <= 2) {
       console.log(" 📺 Fetching EPG data...");
@@ -110,7 +110,7 @@ for (let i = 0; i < days.length; i++) {
     const merged = await mergeData(icsData, epgData, teamsData);
     console.log(` ✅ Merge completed (${merged.length} events)`);
 
-    // 5. Sauvegarde résultat
+    // 5. Save the result
     const outFile = path.join(outDir, `progs_${ymd}.json`);
     await fs.writeFile(outFile, JSON.stringify(merged, null, 2), "utf-8");
     console.log(` 📁 Wrote ${outFile} (${merged.length} events)`);
@@ -130,7 +130,7 @@ console.log(`📅 Period: ${start} → ${days.at(-1)}`);
 console.log(`✅ Successful days: ${successfulDays}/${days.length}`);
 console.log(`📊 Total events: ${totalPROGS}`);
 
-// Nettoyage des anciens fichiers (système glissant 7 jours)
+// Clean up old files (rolling 7 days)
 await cleanupOldFiles();
 
 if (failedDays.length > 0) {

@@ -3,8 +3,8 @@ import { fetchUserSettings } from "./userConfig.js";
 // Configuration automatique selon l'environnement
 const BASE_URL =
   import.meta.env.MODE === "development"
-    ? "" // En développement, les fichiers public/ sont à la racine
-    : "/tv_sports"; // En production sur GitHub Pages
+    ? "" // In development, the public/ files are at the root
+    : "/tv_sports"; // In production on GitHub Pages
 
 export async function fetchEvents({ day, sport }) {
   const dataPath = `${BASE_URL}/data/progs_${day}.json`;
@@ -17,22 +17,22 @@ export async function fetchEvents({ day, sport }) {
 
     const events = await response.json();
 
-    // Cas "all" : retourner tous les événements sans filtrage
+    // "all": return every event without filtering
     if (sport === "all") {
       return events;
     }
 
-    // Si sport est "teams", on fait le croisement avec les équipes favorites
+    // If sport is "teams", match against the favorite teams
     if (sport === "teams") {
       const userSettings = await fetchUserSettings();
       const favoriteTeams = userSettings.favorites?.teams || [];
 
       const teamEvents = events.filter((event) => {
-        // Ignorer les événements sans identifiant d'équipe (F1, etc.)
+        // Ignore events without a team identifier (F1, etc.)
         if (!event.homeId && !event.awayId) return false;
 
-        // Matching sur sport + identifiant : une même équipe peut avoir des
-        // clés différentes selon le sport (ex. "France" football vs "France Rugby")
+        // Matching on sport + identifier: the same team can have
+        // different keys depending on the sport (e.g. "France" football vs "France Rugby")
         return favoriteTeams.some(
           (fav) =>
             fav.sport === event.sport &&
@@ -42,7 +42,7 @@ export async function fetchEvents({ day, sport }) {
       return teamEvents;
     }
 
-    // Sinon filtrer par sport normalement
+    // Otherwise filter by sport normally
     return events.filter((event) => event.sport === sport);
   } catch (error) {
     console.error("Error fetching events:", error);
@@ -50,7 +50,7 @@ export async function fetchEvents({ day, sport }) {
   }
 }
 
-// Récupère le nombre d'événements pour chaque jour en parallèle (pour le DayStrip)
+// Fetches the number of events of each day in parallel (for the DayStrip)
 export async function fetchDayCounts(days) {
   const counts = {};
   await Promise.allSettled(

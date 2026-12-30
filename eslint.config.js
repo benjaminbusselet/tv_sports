@@ -31,7 +31,7 @@ export default [
       ...react.configs.flat.recommended.rules,
       ...reactHooks.configs.recommended.rules,
       "react/react-in-jsx-scope": "off", // JSX runtime automatique (React 19)
-      "react/prop-types": "off", // pas de PropTypes dans ce projet
+      "react/prop-types": "off", // no PropTypes in this project
       "react-refresh/only-export-components": [
         "warn",
         { allowConstantExport: true },
@@ -39,7 +39,7 @@ export default [
     },
   },
 
-  // Pipeline de données (Node)
+  // Data pipeline (Node)
   {
     files: ["scripts/**/*.js", "vite.config.js"],
     languageOptions: {
@@ -49,7 +49,7 @@ export default [
     },
     rules: {
       ...js.configs.recommended.rules,
-      // catch {} volontaire : lecture de cache/config tolérante aux fichiers
+      // catch {} on purpose: reading cache/config tolerates missing files
       // absents (ics.js, epg.js, merge.js)
       "no-empty": ["error", { allowEmptyCatch: true }],
     },

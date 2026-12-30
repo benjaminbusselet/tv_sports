@@ -1,5 +1,5 @@
 // TV Sports - Service Worker basique
-// Version minimaliste pour éviter les erreurs console
+// Minimal version to avoid console errors
 
 const CACHE_NAME = "tv-sports-v1";
 const urlsToCache = ["/tv_sports/", "/tv_sports/manifest.webmanifest"];
@@ -19,8 +19,8 @@ self.addEventListener("activate", (event) => {
   console.log("Service Worker activated");
 });
 
-// Fetch - stratégie network-first pour les données JSON
+// Fetch - network-first strategy for JSON data
 self.addEventListener("fetch", (event) => {
-  // Laisser passer les requêtes normalement pour l'instant
+  // Let requests through normally for now
   return;
 });
