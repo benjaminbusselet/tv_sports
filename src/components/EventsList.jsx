@@ -71,7 +71,7 @@ export default function EventsList({ events = [], grouped = false }) {
     return <div className="px-3 w-full max-w-[800px] mx-auto max-[767px]:px-2">{elements}</div>;
   }
 
-  // Affichage chronologique simple
+  // Simple display by time
   return (
     <div className="px-3 w-full max-w-[800px] mx-auto max-[767px]:px-2">
       {events.map((ev) => {

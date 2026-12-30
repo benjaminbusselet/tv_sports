@@ -7,7 +7,7 @@ import reactRefresh from "eslint-plugin-react-refresh";
 export default [
   { ignores: ["dist", "node_modules"] },
 
-  // Frontend React (navigateur)
+  // React frontend (browser)
   {
     files: ["src/**/*.{js,jsx}"],
     languageOptions: {
@@ -30,7 +30,7 @@ export default [
       ...js.configs.recommended.rules,
       ...react.configs.flat.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      "react/react-in-jsx-scope": "off", // JSX runtime automatique (React 19)
+      "react/react-in-jsx-scope": "off", // automatic JSX runtime (React 19)
       "react/prop-types": "off", // no PropTypes in this project
       "react-refresh/only-export-components": [
         "warn",
@@ -50,7 +50,7 @@ export default [
     rules: {
       ...js.configs.recommended.rules,
       // catch {} on purpose: reading cache/config tolerates missing files
-      // absents (ics.js, epg.js, merge.js)
+      // (ics.js, epg.js, merge.js)
       "no-empty": ["error", { allowEmptyCatch: true }],
     },
   },

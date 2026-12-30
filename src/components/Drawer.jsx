@@ -59,10 +59,10 @@ export default function Drawer({ open, onClose }) {
           </button>
         </div>
 
-        {/* Contenu */}
+        {/* Content */}
         <div className="flex-1 overflow-y-auto px-5 py-4 flex flex-col gap-6">
 
-          {/* Section Apparence */}
+          {/* Appearance section */}
           <section>
             <p className="text-xs font-semibold uppercase tracking-widest opacity-40 mb-3"
               style={{ color: 'var(--ui-text)' }}>
@@ -83,7 +83,7 @@ export default function Drawer({ open, onClose }) {
           {/* Divider */}
           <hr style={{ borderColor: 'var(--header-border)' }} />
 
-          {/* Section Compte — placeholder */}
+          {/* Account section — placeholder */}
           <section>
             <p className="text-xs font-semibold uppercase tracking-widest opacity-40 mb-3"
               style={{ color: 'var(--ui-text)' }}>

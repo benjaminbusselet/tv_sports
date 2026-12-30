@@ -134,7 +134,7 @@ export async function fetchEpgAll() {
 
   const wl = buildWhitelist(channelsJson);
 
-  // Parsing XML
+  // Parse the XML
   const j = parser.parse(xml);
 
   const arr = Array.isArray(j?.tv?.programme)

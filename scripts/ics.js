@@ -197,7 +197,7 @@ function norm(ev, source) {
   // Clean tv-sports.fr titles
   if (source.url.includes("tv-sports.fr")) {
     title = title
-      .replace(/🏉\s*/, "")           // supprimer emoji rugby
+      .replace(/🏉\s*/, "")           // remove the rugby emoji
       .replace(/\s*\([^)]+\)$/, "")   // remove the broadcaster between parentheses
       .trim();
   }

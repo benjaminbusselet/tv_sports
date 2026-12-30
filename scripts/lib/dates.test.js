@@ -17,7 +17,7 @@ describe("ymdParis", () => {
 
   it("crosses the summer/winter time change without a shift", () => {
     // 2026 switch to summer time: last Sunday of March (03-29, 1:00 UTC)
-    expect(ymdParis("2026-03-29T00:30:00Z")).toBe("20260329"); // avant bascule (CET, UTC+1)
+    expect(ymdParis("2026-03-29T00:30:00Z")).toBe("20260329"); // before the switch (CET, UTC+1)
     expect(ymdParis("2026-03-29T01:30:00Z")).toBe("20260329"); // after the switch (CEST, UTC+2)
   });
 });
